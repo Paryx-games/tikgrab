@@ -1,0 +1,29 @@
+services:
+  tikgrab:
+    image: ${TIKGRAB_IMAGE:-ghcr.io/paryx-games/tikgrab:latest}
+    build:
+      context: .
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${TIKGRAB_BIND_IP:-127.0.0.1}:${TIKGRAB_PORT:-8000}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=1g,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 2.0
+    mem_limit: 2g
+    pids_limit: 128
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=4)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
