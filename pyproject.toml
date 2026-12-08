@@ -1,6 +1,7 @@
 [project]
 name = "tikgrab"
 version = "0.1.0"
+license = "MIT"
 description = "A self-hosted TikTok video downloader with format selection and in-browser preview."
 readme = "README.md"
 requires-python = ">=3.13"

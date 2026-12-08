@@ -18,7 +18,9 @@ COPY main.py ./
 
 LABEL org.opencontainers.image.title="TikGrab" \
       org.opencontainers.image.description="A self-hosted TikTok video downloader" \
-      org.opencontainers.image.source="https://github.com/Paryx-games/tikgrab"
+      org.opencontainers.image.source="https://github.com/Paryx-games/tikgrab" \
+      org.opencontainers.image.url="https://github.com/Paryx-games/tikgrab" \
+      org.opencontainers.image.licenses="MIT"
 
 USER 10001:10001
 

@@ -38,7 +38,7 @@ docker compose up -d --build
 
 ## Container image
 
-The image is published to GitHub Container Registry:
+The image is published to [GitHub Container Registry](https://github.com/Paryx-games/tikgrab/pkgs/container/tikgrab):
 
 ```text
 ghcr.io/paryx-games/tikgrab:latest
@@ -57,6 +57,7 @@ Available tags:
 - `latest`: latest build from the default branch
 - `main`: latest build from the main branch
 - `0.1.0`: exact version when a `v0.1.0` Git tag is pushed
+- `0.1`: latest patch release in the `0.1` minor series
 - `sha-<commit>`: immutable commit-specific build
 
 ### Making the image public
@@ -113,4 +114,4 @@ uv run uvicorn main:app --host 127.0.0.1 --port 8000
 
 ## License
 
-No license has been selected yet. Until a license is added, the source is not granted an open-source reuse license.
+TikGrab is licensed under the [MIT License](LICENSE). You may use, modify, and distribute it under the terms of that license.
