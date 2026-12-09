@@ -23,6 +23,7 @@ HTML = """
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TikGrab</title>
+<link rel="icon" type="image/png" href="/favicon.png">
 <style>
 * { box-sizing: border-box; }
 
@@ -400,6 +401,11 @@ def get_options(url):
         unique[f["id"]] = f
 
     return info, list(unique.values())
+
+
+@app.get("/favicon.png", include_in_schema=False)
+def favicon():
+    return FileResponse(os.path.join(os.path.dirname(__file__), "tikgrab.png"), media_type="image/png")
 
 
 @app.get("/", response_class=HTMLResponse)

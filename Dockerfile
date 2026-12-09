@@ -15,6 +15,7 @@ COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --frozen --no-dev --no-install-project
 
 COPY main.py ./
+COPY tikgrab.png ./
 
 LABEL org.opencontainers.image.title="TikGrab" \
       org.opencontainers.image.description="A self-hosted TikTok video downloader" \
